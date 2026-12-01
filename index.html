@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desafío Matemático</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="contenedor">
+    <!-- 1. PANTALLA DE INICIO -->
+    <section id="pantalla-inicio" class="pantalla activa">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="76" height="76">
+          <rect x="6" y="6" width="68" height="68" rx="16" fill="#1e1b4b" stroke="#38bdf8" stroke-width="3" />
+          <text x="40" y="36" text-anchor="middle" fill="#fbbf24" font-size="20" font-weight="bold">x + y</text>
+          <text x="40" y="59" text-anchor="middle" fill="#34d399" font-size="18" font-weight="bold">= ?</text>
+        </svg>
+      </div>
+      <h1>Desafío Matemático</h1>
+      <p class="subtitulo">Resuelve cada operación para avanzar de nivel y conquistar la victoria.</p>
+
+      <div class="caja-info">
+        <h2>Instrucciones y reglas</h2>
+        <ul>
+          <li><strong>Controles:</strong> haz clic en una alternativa o usa las teclas <strong>1, 2, 3 o 4</strong>.</li>
+          <li><strong>Avance de nivel:</strong> responde bien <strong>3 preguntas</strong> para pasar del <strong>Nivel 1</strong> al <strong>Nivel 2</strong> (y completa el desafío para ganar).</li>
+          <li><strong>Puntuación:</strong> +20 pts en Nivel 1, +40 pts en Nivel 2 y +60 pts en Nivel 3.</li>
+          <li><strong>Vidas:</strong> comienzas con <strong>3 vidas</strong>. Cada error resta 1 vida.</li>
+        </ul>
+      </div>
+
+      <p class="estado-config-actual">
+        Dificultad actual: <strong id="resumen-dificultad">Medio</strong> · Sonido: <strong id="resumen-sonido">ON</strong>
+      </p>
+
+      <div class="fila-botones">
+        <button id="btn-jugar" class="btn-verde">JUGAR</button>
+        <button id="btn-ir-config" class="btn-gris">CONFIGURACIÓN</button>
+      </div>
+    </section>
+
+    <!-- 2. PANTALLA DE CONFIGURACIÓN -->
+    <section id="pantalla-config" class="pantalla">
+      <h1>Configuración</h1>
+      <p class="subtitulo">Personaliza el sonido y la dificultad antes de iniciar.</p>
+
+      <div class="caja-info config-lista">
+        <div class="fila-config">
+          <span><strong>Sonido:</strong> efectos al acertar, fallar y subir de nivel</span>
+          <button id="btn-toggle-sonido" class="btn-azul">ON</button>
+        </div>
+
+        <div class="bloque-dificultad">
+          <p><strong>Selecciona la dificultad:</strong></p>
+          <div class="grupo-dificultad">
+            <button type="button" class="btn-dif" data-dif="Básico">Básico (2 niveles)</button>
+            <button type="button" class="btn-dif activo" data-dif="Medio">Medio (2 niveles)</button>
+            <button type="button" class="btn-dif" data-dif="Avanzado">Avanzado (3 niveles)</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-volver-inicio" class="btn-verde">VOLVER A INICIO</button>
+    </section>
+
+    <!-- 3. PANTALLA DE JUEGO (NIVEL 1, 2, 3) -->
+    <section id="pantalla-juego" class="pantalla">
+      <header class="hud">
+        <div>Nivel <strong id="hud-nivel">1</strong>/<span id="hud-nivel-max">2</span></div>
+        <div>Avance <strong id="hud-avance">0/3</strong></div>
+        <div>Puntos: <strong id="hud-puntos">0</strong></div>
+        <div>Vidas: <strong id="hud-vidas">3</strong></div>
+        <button id="btn-sonido-hud" class="btn-mini" title="Silenciar o activar sonido">🔊</button>
+      </header>
+
+      <div class="tarjeta-operacion">
+        <p id="etiqueta-tema" class="etiqueta-nivel">Nivel 1 · Suma y Resta</p>
+        <h2 id="texto-pregunta" class="operacion">¿Cuánto es 15 + 7?</h2>
+      </div>
+
+      <div id="grid-opciones" class="grid-opciones"></div>
+      <p id="feedback" class="feedback"></p>
+    </section>
+
+    <!-- 4. PANTALLA FINAL (GAME OVER O VICTORIA) -->
+    <section id="pantalla-final" class="pantalla">
+      <h1 id="titulo-final">¡VICTORIA!</h1>
+      <p id="subtitulo-final" class="subtitulo"></p>
+
+      <div class="caja-resumen">
+        <p>Puntaje final: <strong id="final-puntos">0</strong></p>
+        <p>Nivel alcanzado: <strong id="final-nivel">1</strong></p>
+        <p>Aciertos totales: <strong id="final-aciertos">0</strong></p>
+      </div>
+
+      <div class="fila-botones">
+        <button id="btn-volver-jugar" class="btn-verde">VOLVER A JUGAR</button>
+        <button id="btn-final-inicio" class="btn-gris">INICIO</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
